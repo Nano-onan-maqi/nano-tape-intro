@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nano 录像带片头"
+  short_description: "框选变字、拉环回弹、转盒弹标题，让录像机里的画面接入自己的正片"
+  default_prompt: "用 $nano-tape-intro 把我的标题和视频做成有两次拉环动作的录像带片头。"

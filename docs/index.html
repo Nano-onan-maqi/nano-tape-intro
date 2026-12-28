@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <title>Nano Motion · 录像带片头与像素指针</title>
+    <meta
+      name="description"
+      content="预览 HappyWan 录像带片头和立体像素指针。改片名、录轨迹、导出配置，在本机把你的素材渲染成片。"
+    />
+    <meta
+      property="og:image"
+      content="https://nano-onan-maqi.github.io/nano-tape-intro/media/tape-poster.webp"
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="motion.js"></script>
+    <script defer src="lettering.js"></script>
+    <script defer src="track.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+      <symbol id="outside" viewBox="0 0 24 24"><path d="M6 18 18 6m-11 0h11v11" /></symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="13" rx="2" />
+        <path d="M4 16V5q0-2 2-2h10" />
+      </symbol>
+      <symbol id="play" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M6 3v18l15-9Z" />
+      </symbol>
+      <symbol id="pause" viewBox="0 0 24 24">
+        <path stroke-width="4.5" stroke-linecap="butt" d="M8 4v16m8-16v16" />
+      </symbol>
+      <symbol id="record" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="volume" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Zm13-1q3 4 0 8m3-11q5 7 0 14" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Zm13 0 6 6m0-6-6 6" /></symbol>
+      <symbol id="full" viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5" /></symbol>
+      <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1 7" /></symbol>
+      <symbol id="file" viewBox="0 0 24 24">
+        <path d="M5 3h9l5 5v13H5zm8 0v6h6m-11 4h8m-8 4h8" />
+      </symbol>
+      <symbol id="cursor" viewBox="0 0 24 24"><path d="m4 3 16 10-8 1-3 7zM13 14l5 7" /></symbol>
+      <symbol id="tapeicon" viewBox="0 0 24 24">
+        <rect x="1.5" y="4" width="21" height="16" rx="2" />
+        <rect x="5" y="7.5" width="14" height="7" rx="3.5" />
+        <path d="M8 11h.3m7.4 0h.3M7 17h10" />
+      </symbol>
+    </svg>
+    <header class="mast">
+      <div class="shell bar">
+        <a class="brand" href="#tape" aria-label="Nano Motion 首页"
+          ><img src="icon.svg" alt="" width="37" height="37" /><b>NANO</b><span>MOTION</span></a
+        >
+        <nav class="switch" aria-label="选择 Skill">
+          <a href="#tape" data-skill="tape" aria-current="page"
+            ><svg><use href="#tapeicon" /></svg>录像带片头</a
+          >
+          <a href="#pixel" data-skill="pixel"
+            ><svg><use href="#cursor" /></svg>像素指针</a
+          >
+        </nav>
+        <div class="navlinks">
+          <a href="#install">如何安装</a
+          ><a
+            class="github"
+            href="https://github.com/Nano-onan-maqi/nano-tape-intro"
+            target="_blank"
+            rel="noopener"
+            >GitHub<svg><use href="#outside" /></svg
+          ></a>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript
+        >互动预览需要 JavaScript。可直接播放<a href="media/tape.mp4">片头</a>或<a href="media/pixel.mp4"
+          >指针演示</a
+        >，并到 <a href="https://github.com/Nano-onan-maqi/nano-tape-intro">GitHub</a> 下载。</noscript
+      >
+      <div class="workspace">
+        <section class="viewer" aria-label="效果预览">
+          <div class="row view-head">
+            <div class="modes" aria-label="预览模式">
+              <button data-mode="demo" aria-pressed="true">效果预览</button>
+              <button data-mode="original" data-for="tape">原版对照</button>
+              <button data-mode="proof" data-for="tape">文字试排</button>
+              <button data-mode="track" data-for="pixel" hidden>试用指针</button>
+              <button data-mode="layers" data-for="pixel" hidden>透明素材</button>
+            </div>
+            <span id="format" class="mono">12.4 S · 30 FPS</span>
+          </div>
+          <div id="player" class="player">
+            <div id="surface">
+              <video
+                id="film"
+                playsinline
+                preload="metadata"
+                width="1280"
+                height="720"
+                poster="media/tape-poster.webp"
+                aria-label="效果预览视频"
+              ></video>
+              <canvas id="paper" width="960" height="540" hidden aria-label="文字实时试排"></canvas>
+              <canvas
+                id="pad"
+                width="1280"
+                height="720"
+                hidden
+                aria-label="指针录制区。移动、点按或按住拖动。"
+              ></canvas>
+              <button id="bigplay" title="播放预览" aria-label="播放预览">
+                <svg><use href="#play" /></svg>
+              </button>
+              <div id="film-error" role="alert" hidden>
+                视频暂时无法播放。<a id="fallback" href="media/tape.mp4">直接打开演示</a>
+              </div>
+              <span id="rec-indicator" hidden>● REC</span>
+            </div>
+            <div class="transport" id="transport">
+              <button class="round" id="start" aria-label="播放" title="播放或暂停（空格）">
+                <svg><use href="#play" /></svg>
+              </button>
+              <output id="current">00:00.00</output>
+              <input
+                id="progress"
+                type="range"
+                min="0"
+                max="12.4"
+                step="0.001"
+                value="0"
+                aria-label="预览进度"
+              />
+              <span class="total" id="total">00:12.40</span>
+              <button class="round" id="audio" title="静音" aria-label="静音">
+                <svg><use href="#volume" /></svg>
+              </button>
+              <button class="round" id="expand" aria-label="全屏" title="全屏">
+                <svg><use href="#full" /></svg>
+              </button>
+            </div>
+            <div id="track-transport" class="track-transport" hidden>
+              <button class="rec" id="record-track">
+                <svg><use href="#record" /></svg><span>录制轨迹</span>
+              </button>
+              <span id="elapsed">0.00 s</span>
+              <button id="replay-track" disabled>
+                <svg><use href="#play" /></svg><span>回放</span>
+              </button>
+              <button id="clear-track" disabled>清除</button>
+            </div>
+          </div>
+          <div class="chapters" id="chapters" aria-label="跳转到关键动作"></div>
+          <p class="caption" id="caption">选择下方关键帧可检查每个动作。</p>
+        </section>
+        <section class="editor" aria-label="Skill 选项">
+          <div class="row mark">
+            <span class="mono" id="issue">N° 01 &nbsp; / &nbsp; VIDEO INTRO</span
+            ><i class="bars" aria-hidden="true"></i>
+          </div>
+          <h1 id="title">录像带片头</h1>
+          <p class="intro" id="intro">
+            像素手框选变字，拉环滑脱后再次发力。带盒翻转、片名弹出，画面从放映窗推入你的正片。
+          </p>
+          <div id="type-editor" data-for="tape">
+            <div class="row fieldhead">
+              <b>换成你的片名</b
+              ><button class="plain" id="reset-type">
+                <svg><use href="#reset" /></svg>重置
+              </button>
+            </div>
+            <div class="fields">
+              <label
+                >起始词<input
+                  id="before"
+                  value="replay"
+                  autocomplete="off"
+                  maxlength="32"
+                  spellcheck="false"
+                  required
+              /></label>
+              <label
+                >框选后<input
+                  id="after"
+                  value="回放"
+                  autocomplete="off"
+                  maxlength="32"
+                  spellcheck="false"
+                  required
+              /></label>
+              <label class="long"
+                >弹出片名<input
+                  id="title-input"
+                  value="Nano Play"
+                  autocomplete="off"
+                  maxlength="32"
+                  spellcheck="false"
+                  required
+              /></label>
+            </div>
+            <div class="row utils">
+              <button id="play-proof" class="plain heavy">
+                <svg><use href="#play" /></svg>播放试排
+              </button>
+              <button id="save-type" class="plain">
+                <svg><use href="#file" /></svg>导出配置 JSON
+              </button>
+            </div>
+          </div>
+          <div id="mouse-editor" data-for="pixel" hidden>
+            <div class="row fieldhead">
+              <b>在自己的截图上试用</b
+              ><button id="reset-pad" class="plain">
+                <svg><use href="#reset" /></svg>重置
+              </button>
+            </div>
+            <input type="file" id="backdrop" accept="image/png,image/jpeg,image/webp" hidden />
+            <button id="choose-bg" class="upload">＋ 选择本地截图</button>
+            <label class="size-label"
+              >大小<input type="range" id="size" min="0.45" max="2.25" value="1.3" step="0.05" /><output
+                id="size-value"
+                >1.30 ×</output
+              ></label
+            >
+            <div class="row utils">
+              <button id="use-track" class="plain heavy">
+                <svg><use href="#cursor" /></svg>试用并录制
+              </button>
+              <button id="save-track" class="plain" disabled>
+                <svg><use href="#file" /></svg>导出轨迹 JSON
+              </button>
+            </div>
+          </div>
+          <div class="cta">
+            <a
+              class="button primary"
+              id="download-skill"
+              href="https://github.com/Nano-onan-maqi/nano-tape-intro/releases/latest/download/nano-tape-intro.zip"
+              ><svg><use href="#download" /></svg><span>下载片头 Skill</span></a
+            >
+            <a
+              class="button secondary"
+              id="extra"
+              href="https://github.com/Nano-onan-maqi/nano-tape-intro/releases/latest/download/nano-tape-intro-preview.mp4"
+              ><span>1080p 样片</span><svg><use href="#outside" /></svg
+            ></a>
+          </div>
+          <div class="row notes">
+            <span id="package" class="mono">nano-tape-intro</span
+            ><a
+              id="guide"
+              href="https://github.com/Nano-onan-maqi/nano-tape-intro/blob/main/skills/nano-tape-intro/references/usage.md"
+              target="_blank"
+              rel="noopener"
+              >参数手册 <svg><use href="#outside" /></svg
+            ></a>
+          </div>
+        </section>
+      </div>
+
+      <section id="install" class="install">
+        <div class="how">
+          <span class="mono eyebrow">QUICK START</span>
+          <h2>装进 Codex</h2>
+          <p>
+            解压后，将含有 <code>SKILL.md</code> 的文件夹放进 <code>~/.codex/skills/</code>，重启
+            Codex。两款可独立安装。
+          </p>
+          <a
+            class="all"
+            href="https://github.com/Nano-onan-maqi/nano-tape-intro/releases/latest/download/nano-motion-skills.zip"
+            ><svg><use href="#download" /></svg>打包下载两个 Skill</a
+          >
+        </div>
+        <div class="use">
+          <div class="row">
+            <b>安装后，附上素材并发送</b
+            ><button class="plain" id="copy-prompt">
+              <svg><use href="#copy" /></svg>复制指令
+            </button>
+          </div>
+          <pre id="prompt"></pre>
+          <details>
+            <summary>用终端直接渲染</summary>
+            <p>先装好 uv、FFmpeg 和 ffprobe，在解压出的 Skill 目录运行。首次使用 uv 会准备依赖。</p>
+            <pre id="cmd"></pre>
+            <button class="plain" id="copy-cmd">
+              <svg><use href="#copy" /></svg>复制命令
+            </button>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="shell row">
+      <span>© Nano Motion &nbsp; / &nbsp; v1.0.0</span
+      ><a
+        href="https://github.com/Nano-onan-maqi/nano-tape-intro/releases"
+        target="_blank"
+        rel="noopener"
+        >下载全部素材与版本 <svg><use href="#outside" /></svg
+      ></a>
+    </footer>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

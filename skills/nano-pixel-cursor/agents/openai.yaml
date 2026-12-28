@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nano 像素指针"
+  short_description: "把 HappyWan 的立体像素箭头和白瓷手加到录屏，支持点按、框选与拖动"
+  default_prompt: "用 $nano-pixel-cursor 给我的录屏加立体像素箭头，在按钮上翻到白瓷手并按下。"

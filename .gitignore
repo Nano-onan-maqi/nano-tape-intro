@@ -1,0 +1,11 @@
+.DS_Store
+*.blend[0-9]
+*.pyc
+__pycache__/
+.venv/
+.ruff_cache/
+*.log
+*.zip
+build/
+dist/
+.nosync/

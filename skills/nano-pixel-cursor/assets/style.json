@@ -1,0 +1,7 @@
+{
+  "canvas": 416,
+  "hotspot": [160, 52],
+  "side": 166,
+  "turn_steps": 16,
+  "description": "One shared pivot. The two end poses are stored at 2x resolution."
+}
