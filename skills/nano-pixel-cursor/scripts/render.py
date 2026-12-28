@@ -212,7 +212,12 @@ def render(args):
         raise ValueError("FPS must be between 1 and 240")
     cv.setNumThreads(2)
     total = max(1, round(rig.track.duration * float(fps)))
-    command = make_output(src, audio, w, h, fps, args, v["delay"] if is_video else 0.0)
+    # A custom plate or track should never inherit the demo clicks.
+    sound_source = src
+    if demo and track == ASSETS / "demo.json":
+        sound_source = ASSETS / "player.wav"
+        audio = ["pcm_s16le"]
+    command = make_output(sound_source, audio, w, h, fps, args, v["delay"] if is_video else 0.0)
     if is_video:
         frames = plates(src, w, h)
         expected = int(v["nb_frames"]) if str(v.get("nb_frames")).isdecimal() else None
@@ -288,7 +293,7 @@ def main():
     parser.add_argument(
         "--safe", action=argparse.BooleanOptionalAction, default=None, help="Protect lower captions"
     )
-    parser.add_argument("--mute", action="store_true", help="Exclude original audio")
+    parser.add_argument("--mute", action="store_true", help="Exclude original or demo audio")
     parser.add_argument("--replace", action="store_true", help="Allow replacing the named output")
     try:
         render(parser.parse_args())

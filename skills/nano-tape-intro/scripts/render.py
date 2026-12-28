@@ -3,7 +3,7 @@
 # requires-python = ">=3.10"
 # dependencies = ["numpy>=1.23", "opencv-python-headless>=4.8", "pillow>=10.0"]
 # ///
-"""Compose the Nano VHS opener with local footage, editable lettering and optional mechanical sound."""
+"""Compose the Nano VHS opener with local footage, editable lettering and adjustable tactile effects."""
 
 import argparse
 import contextlib
@@ -16,6 +16,7 @@ import tempfile
 from pathlib import Path
 
 import cv2 as cv
+import foley
 import numpy as np
 from lettering import ASSETS, MOTION, Letterpress, bell
 
@@ -33,6 +34,7 @@ DEFAULT = {
     "height": 1080,
     "full": False,
     "sfx": True,
+    **{k + "_db": 0.0 for k in foley.KEYS},
     "source_audio": True,
     "font_index": 0,
     "input": None,
@@ -73,6 +75,8 @@ def options(args):
             or (name != "start" and v > 1)
         ):
             raise ValueError(f"Invalid {name}: {v}")
+    for name in foley.KEYS:
+        foley.gain(data, name)
     for name in ("full", "sfx", "source_audio"):
         if type(data[name]) is not bool:
             raise TypeError(f"{name} must be true or false")
@@ -328,7 +332,7 @@ def video_command(path, w, h):
 
 
 def mux(temp, video, cfg, source_audio, count):
-    """One hundred percent of the mechanical cue precedes the clip, to the nearest 48 kHz sample."""
+    """The source starts at frame 236. Demo interactions play only on the demo plate."""
     use_audio = bool(cfg.source_audio and source_audio)
     if not use_audio and not cfg.sfx:
         return video
@@ -338,10 +342,8 @@ def mux(temp, video, cfg, source_audio, count):
     labels = []
     samples = count * 1600
     if cfg.sfx:
-        import foley
-
         cue = temp / "machine.wav"
-        foley.write(cue)
+        foley.write(cue, gains=vars(cfg), demo=cfg.input == ASSETS / "demo.mp4", start=cfg.start)
         cmd += ["-i", str(cue)]
         filters.append(f"[1:a]apad,atrim=end_sample={samples}[fx]")
         labels.append("[fx]")
@@ -499,8 +501,9 @@ def main():
         "--sfx",
         action=argparse.BooleanOptionalAction,
         default=None,
-        help="Mechanical sound effects, on by default",
+        help="Elastic sound effects, on by default",
     )
+    foley.gain_flags(parser)
     parser.add_argument(
         "--source-audio",
         action=argparse.BooleanOptionalAction,

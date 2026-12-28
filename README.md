@@ -10,13 +10,13 @@
 | 画指针轨迹，做点按、框选和拖动 | [nano-pixel-cursor.zip](https://github.com/Nano-onan-maqi/nano-tape-intro/releases/latest/download/nano-pixel-cursor.zip) | [轨迹与透明导出](skills/nano-pixel-cursor/references/usage.md) |
 | 直接拖进剪辑软件 | [四条透明 MOV、两张 PNG、Blender 模型](https://github.com/Nano-onan-maqi/nano-tape-intro/releases/latest/download/nano-pixel-cursor-overlays.zip) | [观看透明层叠加效果](docs/media/layers.mp4) |
 
-需要离线预览时，下载完整包并全部解压，双击 **打开预览.html**。可看视频、试排文字、录制指针轨迹。安装包和素材均在里面。首次用 uv 渲染时仍需联网准备依赖，也可提前在本地安装依赖。
+需要离线预览时，下载完整包并全部解压，双击 **打开预览.html**。可看视频、试排文字、录制指针轨迹。两个 Skill 文件夹和透明素材均在里面。首次用 uv 渲染时仍需联网准备依赖，也可提前在本地安装依赖。
 
 ## 01　录像带片头
 
 [![Nano Play 演示。像素手选中 replay，改成回放，拉出录像带并在圆窗内开播。](previews/tape.webp)](https://nano-onan-maqi.github.io/nano-tape-intro/#tape)
 
-[在线播放与试排](https://nano-onan-maqi.github.io/nano-tape-intro/#tape) · [1080p 有声样片](https://github.com/Nano-onan-maqi/nano-tape-intro/releases/latest/download/nano-tape-intro-preview.mp4) · [原版机械段](docs/media/original.mp4) · [机械拟音 WAV](https://github.com/Nano-onan-maqi/nano-tape-intro/releases/latest/download/nano-tape-sfx.wav)
+[在线播放与试排](https://nano-onan-maqi.github.io/nano-tape-intro/#tape) · [1080p 有声样片](https://github.com/Nano-onan-maqi/nano-tape-intro/releases/latest/download/nano-tape-intro-preview.mp4) · [原版机械段](docs/media/original.mp4) · [轻弹音效 WAV](https://github.com/Nano-onan-maqi/nano-tape-intro/releases/latest/download/nano-tape-sfx.wav) · [MP3 试听](https://github.com/Nano-onan-maqi/nano-tape-intro/releases/latest/download/nano-tape-sfx.mp3)
 
 片头长 **12.4 秒**，横屏 1920 × 1080、30 fps。图中的 `replay → 回放 → Nano Play` 分别对应纸面起始词、框选后的短词和从盒后弹出的片名。可直接替换这三处字，或选择 [原版字样](skills/nano-tape-intro/assets/happywan.json)。预设自带字形，自定义文字使用本机字体。换电脑后要保持相同字形，请用 `--font` 指定同一款字体。
 
@@ -29,11 +29,13 @@
 | 7.87–9.13 秒 | 正片从第 236 帧开始播放，第 274 帧铺满画面 |
 | 9.13 秒以后 | 延续同一条正片。默认第 372 帧结束，使用 `--full` 可保留后续内容 |
 
+**轻弹版音效**跟着像素手的动作走。指尖落下时轻扣，框线加速时触点声变密，拉环滑脱时回弹。换上正片后，演示里的播放键和滑块声自动退出。可以[单调指尖、磁带、机芯和转场](skills/nano-tape-intro/references/usage.md#调整轻弹版音效)，也能用 `--no-sfx` 只留正片原声。拟音由 Sound 生成，并结合《HappyWan》的手势声重新混音。
+
 **在 Codex 里**附上视频，复制这段话。
 
 ```text
 用 $nano-tape-intro 做片头。纸上先写 focus，框选后变成「对焦」，带盒弹出的片名是「城市微光」。
-从放映窗接入我附的视频，保留机械拟音和正片原声。先给我看标题帧，再输出带完整正片的 1080p 视频。
+从放映窗接入我附的视频，保留轻弹版音效和正片原声。先给我看标题帧，再输出带完整正片的 1080p 视频。
 ```
 
 在预览页修改文字后，点「播放试排」。满意后导出 `nano-intro.json`，连同正片交给 Skill。网页供试排，正式出片使用本机字体和逐帧遮挡。正片接入时只起播一次。默认示例使用自制的指针演示，原版对照保留到显像管点亮，未收录原片音乐、口播或人物镜头。
@@ -42,7 +44,7 @@
 
 [![立体箭头翻成像素食指，按播放键，再拖动滑块。](previews/pixel.webp)](https://nano-onan-maqi.github.io/nano-tape-intro/#pixel)
 
-[在线录制轨迹](https://nano-onan-maqi.github.io/nano-tape-intro/#pixel) · [1080p 60 fps 样片](https://github.com/Nano-onan-maqi/nano-tape-intro/releases/latest/download/nano-pixel-cursor-preview.mp4) · [箭头 PNG](skills/nano-pixel-cursor/assets/arrow.png) · [手指 PNG](skills/nano-pixel-cursor/assets/point.png) · [可编辑模型](skills/nano-pixel-cursor/assets/pixel-cursor.blend)
+[在线录制轨迹](https://nano-onan-maqi.github.io/nano-tape-intro/#pixel) · [1080p 60 fps 有声样片](https://github.com/Nano-onan-maqi/nano-tape-intro/releases/latest/download/nano-pixel-cursor-preview.mp4) · [箭头 PNG](skills/nano-pixel-cursor/assets/arrow.png) · [手指 PNG](skills/nano-pixel-cursor/assets/point.png) · [可编辑模型](skills/nano-pixel-cursor/assets/pixel-cursor.blend)
 
 箭头和手指围绕同一触点翻转，按下时指尖下压，阴影收拢。录屏合成支持镜头轻跟随、按压挤压和字幕保护。透明层保留指针、阴影和可选的框选，不改变下层画面。
 

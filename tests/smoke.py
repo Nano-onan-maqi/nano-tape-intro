@@ -121,12 +121,44 @@ class TestMotion(unittest.TestCase):
         a = at(TAPE / "assets/occlusion.mp4", 43)
         self.assertTrue(a.min() < 4 and a.max() > 251)
 
+    def test_sound_mix(self):
+        def wave_mix(name, *args):
+            wav = self.tmp / (name + ".wav")
+            sp.run([sys.executable, "-B", TAPE / "scripts/foley.py", "-o", wav, *args], check=True)
+            with wave.open(str(wav), "rb") as f:
+                self.assertEqual(
+                    (f.getnchannels(), f.getsampwidth(), f.getframerate()), (2, 2, 48000)
+                )
+                return (
+                    np.frombuffer(f.readframes(f.getnframes()), "<i2").reshape(-1, 2).astype(float)
+                )
+
+        plain = wave_mix("intro")
+        demo = wave_mix("demo", "--with-demo")
+        softer = wave_mix("softer", "--sfx-db", "-6")
+        less = wave_mix("less", "--touch-db", "-12")
+        hot = wave_mix("hot", "--touch-db", "12", "--deck-db", "9")
+        self.assertEqual((len(plain), len(demo)), (236 * 1600, 372 * 1600))
+        self.assertTrue(np.all(plain[-1] == 0))
+        self.assertTrue(np.array_equal(plain[:-480], demo[: len(plain) - 480]))
+        self.assertLess(np.max(np.abs(softer - plain * 10 ** (-6 / 20))), 1)
+        self.assertLess(np.max(np.abs(hot)), 29500)
+        self.assertGreater(
+            np.max(np.abs(plain[26 * 1600 : 52 * 1600] - less[26 * 1600 : 52 * 1600])), 5000
+        )
+        self.assertGreater(np.max(abs(demo[236 * 1600 :])), 10000)
+
     def test_default_opening(self):
         out = self.tmp / "demo.mp4"
         picture, audio = render(TAPE, out, "--height", "540")
         self.assertEqual((picture["nb_frames"], picture["r_frame_rate"]), ("372", "30/1"))
         self.assertEqual(audio["sample_rate"], "48000")
         self.assertAlmostEqual(float(audio["duration"]), 12.4, delta=0.023)
+        # Interactions on the bundled player continue after the title sequence.
+        raw = sp.check_output(
+            ["ffmpeg", "-v", "error", "-i", out, "-vn", "-ac", "1", "-f", "f32le", "-"]
+        )
+        self.assertGreater(np.max(np.abs(np.frombuffer(raw, "<f4")[236 * 1600 :])), 0.1)
         sample = TAPE / "assets/demo.mp4"
         # The first full frame must be 38 frames into the clip, never a restart.
         for n in (274, 311, 371):
