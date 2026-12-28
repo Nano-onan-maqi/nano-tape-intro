@@ -1066,3 +1066,19 @@ footer {
     transition: none !important;
   }
 }
+
+#watch-link {
+  gap: 3px;
+  font-weight: 640;
+}
+#watch-link svg {
+  color: var(--purple);
+}
+@media (max-width: 560px) {
+  .navlinks:has(#watch-link) .github {
+    display: none;
+  }
+  .bar:has(#watch-link) .brand span {
+    display: none;
+  }
+}

@@ -410,11 +410,11 @@
     $("intro").textContent = data.text
     $("issue").textContent = data.badge
     $("package").textContent = data.id
+    $("watch-link").href = "watch.html#" + next
     $("download-skill").href = downloads + data.id + ".zip"
     $("download-skill").querySelector("span").textContent = data.button
-    $("extra").href =
-      downloads + (isTape ? "nano-tape-intro-preview.mp4" : "nano-pixel-cursor-overlays.zip")
-    $("extra").querySelector("span").textContent = isTape ? "1080p 样片" : "透明素材包"
+    $("extra").href = isTape ? "watch.html#tape" : downloads + "nano-pixel-cursor-overlays.zip"
+    $("extra").querySelector("span").textContent = isTape ? "播放 1080p" : "透明素材包"
     $("guide").href = repo + "/blob/main/skills/" + data.id + "/references/usage.md"
     if (mode === "demo") mode = ""
     view("demo")

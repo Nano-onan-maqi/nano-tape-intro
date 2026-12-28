@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <title>录像带片头 · Nano Motion 视频预览</title>
+    <meta
+      name="description"
+      content="直接播放 Nano Motion 录像带片头、像素指针、透明素材和原版对照。支持 1080p 预览和有声重播。"
+    />
+    <meta property="og:title" content="Nano Motion · 录像带片头与像素指针" />
+    <meta
+      property="og:image"
+      content="https://nano-onan-maqi.github.io/nano-tape-intro/media/tape-poster.webp"
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="watch.css" />
+    <script defer src="watch.js"></script>
+  </head>
+  <body class="screening">
+    <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="outside" viewBox="0 0 24 24"><path d="M6 18 18 6m-11 0h11v11" /></symbol>
+      <symbol id="speaker" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3Zm13-1q3 4 0 8m3-11q5 7 0 14" />
+      </symbol>
+      <symbol id="again" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1 7" /></symbol>
+      <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" /></symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path
+          d="M9 15l6-6m-4-2 2.5-2.5a4.25 4.25 0 0 1 6 6L17 13M7 11l-2.5 2.5a4.25 4.25 0 0 0 6 6L13 17"
+        />
+      </symbol>
+      <symbol id="triangle" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M6 3v18l15-9Z" />
+      </symbol>
+    </svg>
+    <header class="mast">
+      <div class="shell bar">
+        <a class="brand" href="index.html" aria-label="Nano Motion 首页"
+          ><img src="icon.svg" alt="" width="37" height="37" /><b>NANO</b><span>MOTION</span></a
+        >
+        <nav class="navlinks" aria-label="网站导航">
+          <a id="edit" href="index.html#tape">互动试排</a>
+          <a
+            class="github"
+            href="https://github.com/Nano-onan-maqi/nano-tape-intro"
+            target="_blank"
+            rel="noopener"
+            >GitHub<svg aria-hidden="true"><use href="#outside" /></svg
+          ></a>
+        </nav>
+      </div>
+    </header>
+    <main class="shell">
+      <noscript>
+        <style>
+          .cinema {
+            display: none;
+          }
+        </style>
+        <h1>视频预览</h1>
+        <h2>录像带片头</h2>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          src="media/tape-1080.mp4"
+          poster="media/tape-poster.webp"
+        ></video>
+        <h2>像素指针</h2>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          src="media/pixel-1080.mp4"
+          poster="media/pixel-poster.webp"
+        ></video>
+        <p><a href="media/layers.mp4">透明素材</a> · <a href="media/original.mp4">原版对照</a></p>
+      </noscript>
+      <div class="cinema">
+        <section aria-labelledby="clip-title" class="viewer">
+          <div class="player">
+            <video
+              id="screen"
+              width="1920"
+              height="1080"
+              controls
+              playsinline
+              muted
+              preload="metadata"
+              aria-label="录像带片头"
+              aria-describedby="description"
+            ></video>
+            <div id="unavailable" role="alert" hidden>
+              <p>这段视频暂时无法播放。</p>
+              <button id="retry" class="button primary" type="button">重新加载</button>
+              <a id="direct" href="media/tape.mp4">直接打开 MP4</a>
+            </div>
+          </div>
+          <div class="title-line">
+            <h1 id="clip-title" aria-live="polite">录像带片头</h1>
+            <div class="options">
+              <select id="quality" aria-label="画质">
+                <option value="1080">1080p</option>
+                <option value="720">720p</option>
+              </select>
+              <button id="hear" class="button primary" type="button">
+                <svg aria-hidden="true"><use href="#speaker" /></svg><span>有声重播</span>
+              </button>
+            </div>
+          </div>
+          <p id="description"></p>
+          <div class="extras">
+            <a id="get-movie" href="media/tape-1080.mp4" download
+              ><svg aria-hidden="true"><use href="#save" /></svg><span>下载 MP4</span></a
+            >
+            <button id="copy-url" type="button">
+              <svg aria-hidden="true"><use href="#link" /></svg>复制链接
+            </button>
+            <span id="notice" role="status"></span>
+          </div>
+          <input type="text" readonly hidden id="address" aria-label="当前视频链接" />
+        </section>
+        <nav class="playlist" aria-label="切换视频">
+          <h2>视频预览</h2>
+          <a
+            href="#tape"
+            data-audio="yes"
+            data-hd="media/tape-1080.mp4"
+            data-src="media/tape.mp4"
+            data-editor="tape"
+            aria-current="true"
+            data-caption="像素手框选变字，拉出录像带，翻转入机后开播。"
+          >
+            <img src="media/tape-poster.webp" width="136" height="76" alt="" />
+            <span><b>录像带片头</b><small>12.40 秒 · 30 fps · 有声</small></span>
+            <svg aria-hidden="true"><use href="#triangle" /></svg>
+          </a>
+          <a
+            href="#pixel"
+            data-audio="yes"
+            data-hd="media/pixel-1080.mp4"
+            data-src="media/pixel.mp4"
+            data-editor="pixel"
+            data-caption="箭头翻成像素手，点下播放键，拖动滑块后松手回弹。"
+          >
+            <img src="media/pixel-poster.webp" width="136" height="76" alt="" />
+            <span><b>像素指针</b><small>4.53 秒 · 60 fps · 有声</small></span>
+            <svg aria-hidden="true"><use href="#triangle" /></svg>
+          </a>
+          <a
+            href="#layers"
+            data-src="media/layers.mp4"
+            data-editor="pixel"
+            data-caption="框选、拉环、选片、推带依次叠在棋盘格上。下载的透明 MOV 保留 Alpha 通道。"
+          >
+            <img src="media/layers-poster.webp" width="136" height="76" alt="" />
+            <span><b>透明素材</b><small>16.37 秒 · 30 fps · 无声</small></span>
+            <svg aria-hidden="true"><use href="#triangle" /></svg>
+          </a>
+          <a
+            href="#original"
+            data-src="media/original.mp4"
+            data-editor="tape"
+            data-caption="《HappyWan》原版片头，从纸面上的 render 到放映窗亮起。"
+          >
+            <img src="media/original-poster.webp" width="136" height="76" alt="" />
+            <span><b>原版对照</b><small>7.87 秒 · 30 fps · 无声</small></span>
+            <svg aria-hidden="true"><use href="#triangle" /></svg>
+          </a>
+        </nav>
+      </div>
+    </main>
+  </body>
+</html>
